@@ -7,3 +7,7 @@ sms-providers:
     token: token
     sender: sender
     base-url: http://api.kavenegar.com/
+  farazsms:
+    api-key: token
+    sender: sender
+    base-url: https://api.farazsms.com

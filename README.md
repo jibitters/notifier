@@ -162,9 +162,9 @@ The email provider by default is disabled. In order to configure the Email sende
 properties provided by [spring Boot](https://docs.spring.io/spring-boot/docs/2.2.3.RELEASE/reference/html/appendix-application-properties.html#mail-properties).
 
 #### SMS and Call Configuration
-Currently, we only support Kavehnegar as our SMS and CALL provider implementation. By default the provider is disabled. In order
-to enable this provider, just set the `sms-providers.use` system property (`SMS_PROVIDERS_USE` or `--sms-providers.use`) to the 
-`kavehnegar` literal value.
+Currently, we support Kavehnegar as our SMS and CALL provider implementation and Faraz SMS as an SMS provider implementation.
+By default the provider is disabled. In order to enable a provider, just set the `sms-providers.use` system property
+(`SMS_PROVIDERS_USE` or `--sms-providers.use`) to the `kavehnegar` or `farazsms` literal value.
 
 When the Kavehnegar provider is active, you should provide the following configuration properties, too:
  - (Required) `sms-providers.kavehnegar.token`, `SMS_PROVIDERS_KAVEHNEGAR_TOKEN` or `--sms-providers.kavehnegar.token` should be equal to
@@ -173,6 +173,14 @@ When the Kavehnegar provider is active, you should provide the following configu
  Kavehnegar's API Base URL. The default value is `http://api.kavenegar.com/`.
  - (Required) `sms-providers.kavehnegar.sender`, `SMS_PROVIDERS_KAVEHNEGAR_SENDER` or `--sms-providers.kavehnegar.sender` represents
  the sender number provided by Kavehnegar.
+
+When the Faraz SMS provider is active, you should provide the following configuration properties, too:
+ - (Required) `sms-providers.farazsms.api-key`, `SMS_PROVIDERS_FARAZSMS_API_KEY` or `--sms-providers.farazsms.api-key` should be equal to
+ your Faraz SMS API key.
+ - (Optional) `sms-providers.farazsms.base-url`, `SMS_PROVIDERS_FARAZSMS_BASE_URL` or `--sms-providers.farazsms.base-url` represents the
+ Faraz SMS API Base URL. The default value is `https://api.farazsms.com`.
+ - (Required) `sms-providers.farazsms.sender`, `SMS_PROVIDERS_FARAZSMS_SENDER` or `--sms-providers.farazsms.sender` represents
+ the sender number provided by Faraz SMS.
 
 Metrics
 --------
