@@ -71,9 +71,10 @@ class FarazSmsNotifier(private val properties: FarazSmsProperties,
         val uri = properties.simpleSmsUri()
         val body = objectMapper.writeValueAsString(
             mapOf(
-                "number" to properties.sender,
+                "text" to sms.message,
                 "recipients" to sms.recipients.toList(),
-                "message" to sms.message
+                "line_number" to properties.sender,
+                "number_format" to "english"
             )
         )
         val request = HttpRequest.newBuilder(uri)

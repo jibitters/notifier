@@ -139,9 +139,10 @@ internal class FarazSmsNotifierIT {
                     equalToJson(
                         """
                         {
-                          "number": "sender",
+                          "text": "message",
                           "recipients": ["09129129123"],
-                          "message": "message"
+                          "line_number": "sender",
+                          "number_format": "english"
                         }
                         """.trimIndent()
                     )
